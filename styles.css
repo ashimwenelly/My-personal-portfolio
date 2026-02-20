@@ -1,0 +1,588 @@
+/* ===== Design tokens ===== */
+:root {
+  --bg: #0f172a;          /* deep slate background */
+  --text: #e5e7eb;        /* light text */
+  --muted: #94a3b8;       /* muted text */
+  --primary: #ff9800;     /* accent orange */
+  --card-bg: #111827;     /* darker card */
+  --border: rgba(255,255,255,0.08);
+  --shadow: 0 8px 30px rgba(0,0,0,0.25);
+}
+
+/* ===== Global ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.7;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 500px at 10% 10%, rgba(255,152,0,0.08), transparent 50%),
+    radial-gradient(1000px 400px at 90% 0%, rgba(59,130,246,0.08), transparent 50%),
+    var(--bg);
+}
+img { max-width: 100%; display: block; }
+a { color: var(--primary); text-decoration: none; }
+
+/* ===== Layout helpers ===== */
+.container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+.section {
+  padding: 90px 0;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+}
+.logo {
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--text);
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+}
+.nav-links { 
+  list-style: none; 
+  display: flex; 
+  gap: 22px; 
+  align-items: center;
+}
+.nav-links a {
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: color .2s, background .2s, transform .2s;
+  display: block;
+}
+.nav-links a:hover {
+  color: var(--primary);
+  background: rgba(255,255,255,0.05);
+  transform: translateY(-2px);
+}
+
+/* Hamburger Menu Toggle */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  gap: 5px;
+  z-index: 1001;
+}
+
+.menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background: var(--text);
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(8px, 8px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Offset to prevent content hiding behind fixed navbar */
+.page-offset { height: 76px; }
+
+/* ===== Hero ===== */
+.hero {
+  min-height: calc(100vh - 76px);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(700px 300px at 50% 60%, rgba(255,152,0,0.15), transparent 60%);
+  pointer-events: none;
+}
+.hero-content {
+  max-width: 800px;
+  padding: 0 20px;
+  transform: translateY(10px);
+}
+.hero h1 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+.hero h1 span { color: var(--primary); }
+.hero p {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+}
+.btn {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 12px 22px;
+  background: var(--primary);
+  color: #111;
+  font-weight: 600;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn:hover { transform: translateY(-2px) scale(1.02); }
+
+/* ===== Section headings ===== */
+section h2 {
+  font-size: clamp(1.6rem, 3.2vw, 2rem);
+  margin-bottom: 12px;
+}
+section p.lead {
+  color: var(--muted);
+  max-width: 760px;
+  margin: 0 auto 24px;
+}
+
+/* ===== About ===== */
+.about {
+  background: linear-gradient(to bottom, rgba(255,255,255,0.03), transparent);
+}
+.about .container { text-align: center; }
+.about p {
+  max-width: 800px;
+  margin: 0 auto;
+  color: var(--muted);
+}
+
+/* ===== Skills ===== */
+.skills .skill-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  margin-top: 22px;
+}
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255,152,0,0.35);
+}
+
+/* Project Cards Styling */
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.project-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+}
+
+.project-card h3 {
+  color: var(--primary);
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.project-card p {
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.tech-stack span {
+  background: rgba(255, 152, 0, 0.1);
+  color: var(--primary);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+.project-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: transform 0.2s ease;
+}
+
+.project-link:hover {
+  transform: translateX(5px);
+}
+
+/* Add these styles for the contact form */
+.contact-content {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.contact-form {
+  background: var(--card-bg);
+  padding: 30px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.contact-form .btn {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* Social links styling */
+.social-links {
+  margin-top: 18px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.social-links a {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.social-links a:hover {
+  background: rgba(255, 152, 0, 0.12);
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.social-links i {
+  font-size: 1.1rem;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .contact-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .contact-info {
+    text-align: center;
+  }
+}
+
+/* ===== Footer ===== */
+footer {
+  background: rgba(15, 23, 42, 0.85);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 16px;
+  color: var(--muted);
+}
+
+/* ===== Animations (fade + slide) ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  will-change: opacity, transform;
+}
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+/* Optional: subtle hover glow on links */
+a:hover { text-decoration: underline; }
+
+/* ===== Responsive tweaks ===== */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: rgba(15, 23, 42, 0.98);
+    backdrop-filter: blur(10px);
+    flex-direction: column;
+    padding: 20px;
+    gap: 0;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .nav-links.active {
+    transform: translateX(0);
+  }
+
+  .nav-links li {
+    width: 100%;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links li:last-child {
+    border-bottom: none;
+  }
+
+  .nav-links a {
+    padding: 15px 20px;
+    width: 100%;
+    text-align: left;
+  }
+
+  .nav-links a:hover {
+    transform: translateX(5px);
+  }
+
+  .btn { padding: 11px 18px; }
+
+  .nav-container {
+    padding: 15px 20px;
+  }
+
+  .logo {
+    font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+    white-space: nowrap;
+  }
+}
+/* Add to styles.css */
+section {
+  padding: 80px 0;
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+/* Improve card styles */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+  box-shadow: 0 10px 40px rgba(255, 152, 0, 0.15);
+}
+/* ===== Section Headers Styling ===== */
+.about h2,
+.skills h2,
+.projects h2,
+.certificates h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.about h2::after,
+.skills h2::after,
+.projects h2::after,
+.certificates h2::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 3px;
+}
+
+/* Center the paragraph text in About section */
+.about p {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Center align project section description */
+.projects > p,
+.certificates > .container > p {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* Add container class to sections for proper alignment */
+.about .container,
+.skills .container,
+.projects .container,
+.certificates .container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* ===== Certificates Section ===== */
+.certificates {
+  background: linear-gradient(to bottom, rgba(255,255,255,0.03), transparent);
+}
+
+.certificate-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.certificate-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem;
+  text-align: center;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 280px;
+}
+
+.certificate-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+  box-shadow: 0 10px 40px rgba(255, 152, 0, 0.15);
+}
+
+.certificate-icon {
+  font-size: 3rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  opacity: 0.9;
+}
+
+.certificate-card h3 {
+  color: var(--primary);
+  margin-bottom: 0.75rem;
+  font-size: 1.2rem;
+}
+
+.certificate-card p {
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.certificate-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  background: rgba(255, 152, 0, 0.05);
+}
+
+.certificate-link:hover {
+  background: rgba(255, 152, 0, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 152, 0, 0.2);
+}
+
+.certificate-link i {
+  font-size: 0.9rem;
+}
